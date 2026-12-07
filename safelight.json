@@ -1,0 +1,13 @@
+{
+  "id": "blurs",
+  "name": "Blurs",
+  "version": "1.0.0",
+  "description": "An Orton glow and four everyday blurs. Orton lays a brightened, blurred copy over the sharp photo, in soft light or screen. Gaussian softens, Motion streaks along an angle, Zoom streaks out from a centre and Spin turns around one. Each works inside masks.",
+  "author": "Anthony Reimche",
+  "main": "dist/index.js",
+  "license": "MIT",
+  "categories": ["Looks"],
+  "keywords": ["blur", "orton", "gaussian blur", "motion blur", "zoom blur", "radial blur", "spin blur", "soft focus", "dreamy", "glow"],
+  "repository": "anthonyreimche/Blurs",
+  "minAppVersion": "3.2.10"
+}
