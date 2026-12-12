@@ -1,7 +1,7 @@
 {
   "name": "safelight-blurs",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Blurs extension for Safelight: an Orton glow and everyday Gaussian, motion, zoom and spin blurs, each usable inside masks.",
   "type": "module",
   "scripts": {

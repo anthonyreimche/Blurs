@@ -82,7 +82,13 @@ export interface Rig {
   frame(geometry: PhotoGeometry): void;
   /** What api.develop.geometry was asked for. */
   geometryAsked: { params: DevelopParams; imageAspect: number }[];
+  /** Every key the extension asked api.i18n for, in any language. */
+  asked: Set<string>;
 }
+
+/** Fills `{name}` placeholders the way core does; plural forms aren't needed here. */
+const fill = (text: string, values?: Readonly<Record<string, string | number>>): string =>
+  text.replace(/\{(\w+)\}/g, (token, name: string) => (values?.[name] === undefined ? token : String(values[name])));
 
 const IDENTITY = [1, 0, 0, 0, 1, 0, 0, 0, 1];
 
@@ -90,7 +96,15 @@ const IDENTITY = [1, 0, 0, 0, 1, 0, 0, 0, 1];
  *  api.develop.geometry, so a marker stands in for them. */
 export const DEVELOP_PARAMS = { exposure: 0 } as unknown as DevelopParams;
 
-export function fakeApi(initial: Record<string, unknown> = {}): Rig {
+export function fakeApi(
+  initial: Record<string, unknown> = {},
+  { language = "en", messages = {} as Record<string, string> } = {},
+): Rig {
+  const asked = new Set<string>();
+  const t = (key: string, values?: Readonly<Record<string, string | number>>): string => {
+    asked.add(key);
+    return fill(messages[key] ?? key, values);
+  };
   const panels: PanelContribution[] = [];
   const stages: ProcessingStageContribution[] = [];
   const unregistered: string[] = [];
@@ -212,6 +226,13 @@ export function fakeApi(initial: Record<string, unknown> = {}): Rig {
     registerPanel: (c: PanelContribution) => void panels.push(c),
     registerProcessingStage: (c: ProcessingStageContribution) => void stages.push(c),
     unregisterProcessingStage: (id: string) => void unregistered.push(id),
+    i18n: {
+      t,
+      useT: () => t,
+      language: () => language,
+      useLanguage: () => language,
+      onChange: () => () => {},
+    },
     components: { Slider },
     cursors: { resolve: (token: string) => token },
     develop: {
@@ -264,6 +285,7 @@ export function fakeApi(initial: Record<string, unknown> = {}): Rig {
       geometry = g;
     },
     geometryAsked,
+    asked,
     sliders: (root) =>
       [...root.querySelectorAll("[data-slider]")].map((el) => {
         const props = sliderProps.get(Number(el.getAttribute("data-slider")));

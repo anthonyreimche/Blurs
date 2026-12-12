@@ -61,7 +61,7 @@ export const SECTIONS: readonly SectionSpec[] = EFFECTS.map((effect) => ({
   sliders: TIPS[effect].map(([control, tip]) => ({ control, label: (LABEL[effect] as Readonly<Record<string, string>>)[control], tip })),
 }));
 
-export const BLEND_OPTIONS: readonly SegmentedOption[] = [
+export const BLEND_OPTIONS: readonly (SegmentedOption & { label: string })[] = [
   { value: "soft-light", label: BLEND_LABELS[SOFT_LIGHT], title: "Glows in the light areas and deepens the dark ones, as the classic slide sandwich does" },
   { value: "screen", label: BLEND_LABELS[SCREEN], title: "Only ever lightens: a brighter, hazier glow" },
 ];
@@ -84,6 +84,7 @@ export function BlursPanel() {
   const { Button, Section, SegmentedControl, Stack } = api.ui;
   const scope = api.develop.useParamScope();
   const bag = scope.getParams();
+  const t = api.i18n.useT();
   const held: Readonly<Record<CentreEffect, boolean>> = {
     zoom: useCentreHeld("zoom", scope.maskId),
     spin: useCentreHeld("spin", scope.maskId),
@@ -99,8 +100,8 @@ export function BlursPanel() {
     return (
       <Slider
         key={s.control}
-        label={s.label}
-        title={s.tip}
+        label={t(s.label)}
+        title={t(s.tip)}
         value={snap(readControl(spec.effect, s.control, bag), range)}
         min={range.min}
         max={range.max}
@@ -112,6 +113,7 @@ export function BlursPanel() {
           if (Object.keys(centre).length > 0) centred.current = true;
           scope.setParams({ ...patch, ...centre });
         }}
+        // Undo's step names are stored with the edit, so they stay English.
         onCommit={() => {
           const { effect } = spec;
           const label = commitLabel(spec.title, s.label);
@@ -127,8 +129,8 @@ export function BlursPanel() {
   };
 
   const centre = (effect: CentreEffect) => (
-    <Button size="sm" active={held[effect]} title={CENTRE_TIP} onClick={() => (held[effect] ? releaseCentre() : holdCentre(effect, scope))}>
-      Centre
+    <Button size="sm" active={held[effect]} title={t(CENTRE_TIP)} onClick={() => (held[effect] ? releaseCentre() : holdCentre(effect, scope))}>
+      {t("Centre")}
     </Button>
   );
 
@@ -136,7 +138,7 @@ export function BlursPanel() {
     <SegmentedControl
       size="sm"
       value={readControl("orton", "blend", bag) > 0.5 ? "screen" : "soft-light"}
-      options={[...BLEND_OPTIONS]}
+      options={BLEND_OPTIONS.map((o) => ({ ...o, label: t(o.label), title: o.title && t(o.title) }))}
       onChange={(v) => {
         scope.setParams({ [key("orton", "blend")]: v === "screen" ? SCREEN : SOFT_LIGHT });
         scope.commit("Orton blend");
@@ -148,7 +150,7 @@ export function BlursPanel() {
     const sliders = <Stack gap={2}>{spec.sliders.map((s) => slider(spec, s))}</Stack>;
     const right = spec.effect === "zoom" || spec.effect === "spin" ? centre(spec.effect) : undefined;
     return (
-      <Section key={spec.effect} title={spec.title} right={right}>
+      <Section key={spec.effect} title={t(spec.title)} right={right}>
         {spec.effect === "orton" ? (
           <Stack gap={8}>
             {blend}

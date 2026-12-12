@@ -89,7 +89,14 @@ one (or `SAFELIGHT_CORE=<path>`) with its dev dependencies installed.
 Install from the SafeLight **Extensions** window, or load this folder via
 Developer Tools ▸ Extensions during development. A **Blurs** panel appears in
 Develop (right dock). Build from source with `npm install && npm run build`
-(outputs `dist/index.js`). Needs Safelight 3.2.10 or later.
+(outputs `dist/index.js`). Needs Safelight 3.2.11 or later.
+
+## Languages
+
+From 1.1.0, on Safelight 3.2.11 or newer, the panel follows Safelight's
+language: English, French, German, Simplified Chinese and Traditional Chinese.
+The translations are in `locales/`, keyed by the English text. Undo's step
+names stay in English, because they are saved with the edit.
 
 ## Licence & credits
 

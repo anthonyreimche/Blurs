@@ -133,6 +133,7 @@ export function CentreOverlay() {
   const [, redraw] = React.useReducer((n: number) => n + 1, 0);
   const root = React.useRef<HTMLDivElement | null>(null);
   const drag = React.useRef<Drag | null>(null);
+  const t = api.i18n.useT();
 
   const { toScreen, toImage } = overlay;
   if (!toScreen || !toImage || !target) return null;
@@ -210,7 +211,7 @@ export function CentreOverlay() {
           data-blurs-centre=""
           at={toScreen(p.centreX / 100, p.centreY / 100)}
           hot={drag.current !== null}
-          title="Drag to move the centre"
+          title={t("Drag to move the centre")}
           onPointerDown={onDotDown}
           {...tracking}
         />
