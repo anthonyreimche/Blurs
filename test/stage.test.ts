@@ -69,6 +69,13 @@ describe("the stages", () => {
     }
   });
 
+  it("carry on past an edge another extension fills, over their reach where they work one out", () => {
+    for (const e of EFFECTS) {
+      const fade = WINDOWED.includes(e) ? REACH : 0.04;
+      expect(stageFor(e).edgeResult, e).toEqual({ as: "colour", fade });
+    }
+  });
+
   it("declares every control with its rest, range and label, then what it works out per frame", () => {
     for (const e of EFFECTS) {
       const s = stageFor(e);

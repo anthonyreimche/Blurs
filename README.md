@@ -34,6 +34,9 @@ Sizes are shares of the photo's long edge, so a blur looks the same in
 Develop, thumbnails and export. Settings persist per photo and take part in
 undo and presets.
 
+When Fill Edges fills the corners a straighten leaves empty, the blurs carry on
+across the photo's edge without a line (Safelight 3.3.1 or newer).
+
 ## The math
 
 - **Gaussian blur.** A cascade of 5×5 B3-spline blurs, each at twice the step

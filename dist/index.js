@@ -677,7 +677,8 @@ function Re(e) {
 		};
 	}
 }
-function ze(e) {
+var ze = .04;
+function Be(e) {
 	let t = X(e);
 	return {
 		id: b[e],
@@ -698,20 +699,24 @@ function ze(e) {
 			[S]: ie(e, t)
 		} : { [x]: F(e, t) },
 		presetScope: "global",
+		edgeResult: {
+			as: "colour",
+			fade: t ? S : ze
+		},
 		mask: { maskable: !0 },
 		dormantWhen: { [x]: 0 },
 		...t ? { windowSafe: !0 } : {}
 	};
 }
-function Be() {
-	return t.map((e) => ze(e));
+function Ve() {
+	return t.map((e) => Be(e));
 }
 //#endregion
 //#region src/index.tsx
 var Q = null, $ = [];
-function Ve(e) {
+function He(e) {
 	_(e), ce(), Q = e;
-	for (let t of Be()) e.registerProcessingStage(t);
+	for (let t of Ve()) e.registerProcessingStage(t);
 	e.registerPanel({
 		id: y,
 		title: "Blurs",
@@ -735,7 +740,7 @@ function Ve(e) {
 		e.photoId !== t.photoId && B();
 	})];
 }
-function He() {
+function Ue() {
 	let e = Q;
 	if (e) {
 		Q = null;
@@ -749,6 +754,6 @@ function He() {
 	}
 }
 //#endregion
-export { Ve as activate, He as deactivate };
+export { He as activate, Ue as deactivate };
 
 //# sourceMappingURL=index.js.map

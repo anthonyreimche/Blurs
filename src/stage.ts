@@ -81,6 +81,10 @@ function passFor<E extends Effect>(effect: E): StagePass {
   }
 }
 
+/** Zoom and Spin reach further the further out a pixel is, so theirs is fixed:
+ *  a share of the photo's long edge. */
+const WIDE_FADE = 0.04;
+
 export function stageFor<E extends Effect>(effect: E): ProcessingStageContribution {
   const windowed = isWindowed(effect);
   return {
@@ -96,6 +100,9 @@ export function stageFor<E extends Effect>(effect: E): ProcessingStageContributi
     deriveUniforms: (values): Record<string, UniformValue> =>
       isWindowed(effect) ? { [DRAWS]: drawsFor(effect, values), [REACH]: reachFor(effect, values) } : { [DRAWS]: drawsFor(effect, values) },
     presetScope: "global",
+    // Past the photo's edge, where another extension fills the frame, the blur
+    // of the photo goes on over its reach before the copy's own takes over.
+    edgeResult: { as: "colour", fade: windowed ? REACH : WIDE_FADE },
     // A mask's copy runs its own chain with the mask's values; it draws
     // nothing until its effect is on, so an untouched mask is skipped.
     mask: { maskable: true },
