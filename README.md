@@ -4,6 +4,8 @@ A [SafeLight](https://github.com/anthonyreimche/SafeLight) extension with an
 Orton glow and four everyday blurs. Every effect works on the whole photo or
 inside a mask, and each one costs nothing until it is turned on.
 
+![Raising Orton's Mix lays a soft glow over banana leaves while the bird on them keeps its detail.](media/clip-orton.webp)
+
 ## What it does
 
 - **Orton.** The dreamy glow of Michael Orton's slide sandwich: a brightened,
@@ -33,6 +35,8 @@ inside a mask, and each one costs nothing until it is turned on.
 Sizes are shares of the photo's long edge, so a blur looks the same in
 Develop, thumbnails and export. Settings persist per photo and take part in
 undo and presets.
+
+![Zoom streaks an ostrich outwards, and a click on its eye makes that the centre that stays sharp.](media/clip-zoom.webp)
 
 When Fill Edges fills the corners a straighten leaves empty, the blurs carry on
 across the photo's edge without a line (Safelight 3.3.1 or newer).
